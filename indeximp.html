@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Food Website</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: orange;
+            color: white;
+            padding: 15px;
+        }
+
+        .food {
+            background: white;
+            margin: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            width: 250px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h1>🍔 My Food Website</h1>
+
+<div class="food">
+    <h2>Burger</h2>
+    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+    <p>Tasty burger 😋</p>
+<button onclick="order()">Order Now</button>
+</div>
+
+<div class="food">
+    <h2>Pizza</h2>
+    <img src="https://images.unsplash.com/photo-1601924582975-7e7b3f98dbe0">
+    <p>Cheesy pizza 🍕</p>
+<button onclick="order()">Order Now</button>
+</div>
+
+<div class="food">
+    <h2>Juice</h2>
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+    <p>Fresh juice 🥤</p>
+<button onclick="order()">Order Now</button>
+</div>
+<script>
+function order() {
+    alert("Your order is placed! 🎉");
+}
+</script>
+<div id="chatbox" style="position:fixed; bottom:10px; right:10px; width:250px; background:white; border:1px solid gray; padding:10px;">
+    <div id="messages" style="height:150px; overflow:auto;"></div>
+    <input type="text" id="userInput" placeholder="Type..." style="width:70%;">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    let messages = document.getElementById("messages");
+
+    messages.innerHTML += "<p>You: " + input + "</p>";
+
+    let reply = "I don’t understand 😅";
+
+    if (input.toLowerCase().includes("hello")) {
+        reply = "Hi! Welcome to our food shop 🍔";
+    } 
+    else if (input.toLowerCase().includes("menu")) {
+        reply = "We have Burger, Pizza, Juice 🍕🥤";
+    }
+    else if (input.toLowerCase().includes("order")) {
+        reply = "Click the Order button above 😄";
+    }
+
+    messages.innerHTML += "<p>Bot: " + reply + "</p>";
+}
+</script>
+
+</body>
+</html>
